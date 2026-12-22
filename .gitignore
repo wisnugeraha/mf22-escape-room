@@ -1,3 +1,8 @@
 kit/
 kit.tar.gz
 out/
+bundle.log
+bundle.tar.gz
+check.log
+submit.log
+result.json
