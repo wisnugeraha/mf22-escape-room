@@ -8,7 +8,7 @@
 const cv=document.getElementById('g'),x=cv.getContext('2d'),W=1280,H=720;
 let scale=1,ox=0,oy=0;function resize(){cv.width=innerWidth;cv.height=innerHeight;scale=Math.min(innerWidth/W,innerHeight/H);ox=(innerWidth-W*scale)/2;oy=(innerHeight-H*scale)/2}addEventListener('resize',resize);resize();
 // ---------- state ----------
-const S={t0:Date.now(),elapsed:0,won:false,winTime:0,msg:"Locked in the clockmaker's vault. The door has THREE locks — search the room.",msgT:0,
+const S={t0:performance.now(),elapsed:0,won:false,winTime:0,msg:"Locked in the clockmaker's vault. The door has THREE locks — search the room.",msgT:0,
  inv:{brass:false,screw:false,mag:false,note:false,crank:false,iron:false},sel:null,
  drawer:false,box:false,vent:false,shelf:false,safe:false,keypad:false,chain:false,doorKey:false,
  panel:null,code:"",dial:[0,0,0],hover:null,focus:0,hints:0,shake:0,doorAnim:0,lamp:true};
@@ -145,7 +145,7 @@ function drawSafe(t){shadow(618,520,90,11);const g=grad(536,348,700,516,[[0,"#46
   for(let i=0;i<10;i++){const a=i*Math.PI/5;txt(String(i),618+Math.sin(a)*25,424-Math.cos(a)*25,12,"#f3e5c3","center")}
   x.fillStyle="#e8b64c";x.beginPath();x.moveTo(618,382);x.lineTo(610,396);x.lineTo(626,396);x.fill();
   x.strokeStyle="#cfd6dd";x.lineWidth=6;x.beginPath();x.moveTo(618,424);x.lineTo(618+Math.sin(S.dial[0])*-0+22,424-16);x.stroke();x.fillStyle="#e8b64c";x.beginPath();x.arc(618,424,8,0,7);x.fill()}
- txt("DIAL SAFE",618,368,14,"#ffd98a","center");txt(S.safe?"OPEN ✓":"4 · 3 · 2 ?",618,496,14,S.safe?"#7be495":"#9fb3c4","center")}
+ txt("DIAL SAFE",618,368,14,"#ffd98a","center");txt(S.safe?"OPEN ✓":"COUNT THE PAINTING",618,496,14,S.safe?"#7be495":"#9fb3c4","center")}
 function drawDesk(t){shadow(400,614,180,13);wood(238,470,330,26,"#7a4f27","#54341a");wood(256,496,36,112,"#54341a","#38220f");wood(512,496,36,112,"#54341a","#38220f");
  // drawer
  wood(310,500,190,62,"#6b4423","#4a2c14");x.strokeStyle="#2c1a08";x.lineWidth=3;x.strokeRect(310,500,190,62);
@@ -192,7 +192,7 @@ function drawDoor(t){shadow(1015,526,82,11);
  gear(910,404,20,S.chain?"#7be495":"#b87333",S.chain?1:t*.15);x.fillStyle="#171310";x.beginPath();x.arc(910,404,7,0,7);x.fill();
  txt(S.chain?"✓":"2",910,442,17,"#fff","center");txt("CHAIN",910,474,11,"#ffd98a","center");
  txt("EXIT →",1015,112,17,"#7be495","center")}
-function drawHover(){const s=S.panel?null:(S.hover||SPOTS[S.focus]);if(!s)return;x.strokeStyle="rgba(255,217,138,.95)";x.lineWidth=3;x.setLineDash([9,6]);rr(s.x,s.y,s.w,s.h,12);x.stroke();x.setLineDash([]);
+function drawHover(){const s=(S.panel||S.won)?null:(S.hover||SPOTS[S.focus]);if(!s)return;x.strokeStyle="rgba(255,217,138,.95)";x.lineWidth=3;x.setLineDash([9,6]);rr(s.x,s.y,s.w,s.h,12);x.stroke();x.setLineDash([]);
  const label=s.label;x.font="bold 15px Georgia,serif";const w=x.measureText(label).width+24;let lx=Math.min(Math.max(s.x+s.w/2-w/2,8),1280-w-8),ly=Math.max(64,s.y-34);
  x.fillStyle="rgba(20,14,10,.92)";rr(lx,ly,w,28,8);x.fill();x.strokeStyle="#e8b64c";x.lineWidth=1.5;rr(lx,ly,w,28,8);x.stroke();txt(label,lx+w/2,ly+15,15,"#ffe9b0","center")}
 function drawHUD(t){x.fillStyle=grad(0,0,0,56,[[0,"#2c1c10"],[1,"#170e07"]]);x.fillRect(0,0,1280,56);x.fillStyle="#e8b64c";x.fillRect(0,54,1280,2);
@@ -204,7 +204,7 @@ function drawHUD(t){x.fillStyle=grad(0,0,0,56,[[0,"#2c1c10"],[1,"#170e07"]]);x.f
  [S.keypad,S.chain,S.doorKey].forEach((o,i)=>{const cx=1076+i*42;x.fillStyle=o?"#2e7d4f":"#5a2a2a";rr(cx-16,12,32,32,8);x.fill();x.strokeStyle=o?"#7be495":"#e88a8a";x.lineWidth=2;rr(cx-16,12,32,32,8);x.stroke();txt(o?"✓":String(i+1),cx,29,16,"#fff","center")});
  x.fillStyle="#7a4a21";rr(1206,11,62,34,9);x.fill();x.strokeStyle="#e8b64c";x.strokeRect(1206,11,62,34);txt("💡 Hint",1237,29,15,"#ffe9b0","center")}
 function drawInventory(){x.fillStyle=grad(0,640,0,720,[[0,"#241812"],[1,"#120b07"]]);x.fillRect(0,640,1280,80);x.fillStyle="#e8b64c";x.fillRect(0,640,1280,2);
- txt("🎒 INVENTORY",24,668,16,"#ffd98a");txt("click objects · Tab+Enter · H hint · Esc close",24,696,13,"#b8a888","left","normal");
+ txt("🎒 INVENTORY",24,668,16,"#ffd98a");txt("click · Tab+Enter · H hint",24,696,13,"#b8a888","left","normal");
  ITEMS.forEach((it,i)=>{const bx=250+i*158,has=S.inv[it[0]];
   x.fillStyle=has?"rgba(122,74,33,.85)":"rgba(255,255,255,.06)";rr(bx,650,146,60,12);x.fill();x.strokeStyle=has?"#e8b64c":"rgba(255,255,255,.18)";x.lineWidth=has?2.5:1.5;rr(bx,650,146,60,12);x.stroke();
   if(has)itemIcon(it[0],bx+34,680,.95);else{txt("?",bx+34,680,24,"rgba(255,255,255,.25)","center")}
@@ -234,16 +234,16 @@ function drawDial(){const[px,py]=panelBox(560,440,"🧭 DIAL SAFE","Count what s
  txt("✕ close (Esc)",640,py+428,14,"#b8a888","center")}
 function drawWin(){const mm=String(Math.floor(S.winTime/60)).padStart(2,"0"),ss=String(Math.floor(S.winTime%60)).padStart(2,"0");
  x.fillStyle="rgba(20,12,4,.45)";x.fillRect(0,56,1280,584);
- x.fillStyle=grad(340,190,940,470,[[0,"rgba(58,42,28,.96)"],[1,"rgba(30,20,12,.96)"]]);rr(340,196,600,272,24);x.fill();x.strokeStyle="#ffd98a";x.lineWidth=3;rr(340,196,600,272,24);x.stroke();
- txt("🌅 YOU ESCAPED!",640,252,44,"#ffe9b0","center");txt("The Clockmaker's Vault is behind you.",640,300,20,"#f3e5c3","center","italic");
- txt("⏱ "+mm+":"+ss+"    💡 hints used: "+S.hints+"    🔓 locks: 3 / 3",640,348,20,"#cfd6dd","center");
- x.fillStyle="#2e7d4f";rr(520,386,240,54,14);x.fill();x.strokeStyle="#7be495";rr(520,386,240,54,14);x.stroke();txt("↻ Play again (R)",640,414,20,"#fff","center")}
+ x.fillStyle=grad(340,190,940,470,[[0,"rgba(58,42,28,.96)"],[1,"rgba(30,20,12,.96)"]]);rr(230,196,600,272,24);x.fill();x.strokeStyle="#ffd98a";x.lineWidth=3;rr(230,196,600,272,24);x.stroke();
+ txt("🌅 YOU ESCAPED!",530,252,44,"#ffe9b0","center");txt("The Clockmaker's Vault is behind you.",530,300,20,"#f3e5c3","center","italic");
+ txt("⏱ "+mm+":"+ss+"    💡 hints used: "+S.hints+"    🔓 locks: 3 / 3",530,348,20,"#cfd6dd","center");
+ x.fillStyle="#2e7d4f";rr(410,386,240,54,14);x.fill();x.strokeStyle="#7be495";rr(410,386,240,54,14);x.stroke();txt("↻ Play again (R)",530,414,20,"#fff","center")}
 // ---------- input ----------
 function pos(e){const r=cv.getBoundingClientRect();return[(e.clientX-r.left-ox)/scale,(e.clientY-r.top-oy)/scale]}
 cv.addEventListener("mousemove",e=>{const[mx,my]=pos(e);S.hover=SPOTS.find(s=>mx>=s.x&&mx<=s.x+s.w&&my>=s.y&&my<=s.y+s.h)||null;cv.style.cursor=(S.hover||my<56||S.panel)?"pointer":"default"});
 cv.addEventListener("click",e=>{const[mx,my]=pos(e);
  if(mx>=1206&&mx<=1268&&my>=11&&my<=45){hint();return}
- if(S.won){if(mx>=520&&mx<=760&&my>=386&&my<=440)location.reload();return}
+ if(S.won){if(mx>=410&&mx<=650&&my>=386&&my<=440)location.reload();return}
  if(S.panel==="keypad"){const px=425,py=115;const keys=["1","2","3","4","5","6","7","8","9","⌫","0","⏎"];
   for(let i=0;i<12;i++){const bx=px+75+(i%3)*96,by=py+168+Math.floor(i/3)*66;if(mx>=bx&&mx<=bx+84&&my>=by&&my<=by+54){const k=keys[i];sClick();if(k==="⌫")S.code=S.code.slice(0,-1);else if(k==="⏎")submitCode();else if(S.code.length<4)S.code+=k;return}}
   if(my>py+430)S.panel=null;return}
@@ -266,9 +266,9 @@ addEventListener("keydown",e=>{const k=e.key;
  else if(k==="ArrowLeft"||k==="ArrowUp"){S.focus=(S.focus+SPOTS.length-1)%SPOTS.length}});
 // screenshot staging (?shot=cover|keypad|dial|win) — real game states for the maker's screenshots
 const shot=new URLSearchParams(location.search).get("shot");
-if(shot==="cover"){S.drawer=true;S.box=true;S.shelf=true;S.inv.brass=S.inv.screw=S.inv.mag=S.inv.note=true;S.elapsed=84;S.t0=Date.now()-84000;S.focus=2;say("Clue in plain sight: the clock stopped at 11:47 — and the painting begs to be counted.")}
-if(shot==="keypad"){S.drawer=S.box=S.shelf=S.vent=true;S.inv.brass=S.inv.screw=S.inv.mag=S.inv.note=S.inv.crank=true;S.t0=Date.now()-154000;S.panel="keypad";S.code="114";say("LOCK 1 · The clock stopped at 11:47…")}
-if(shot==="dial"){S.drawer=S.box=S.shelf=true;S.inv.brass=S.inv.screw=S.inv.mag=S.inv.note=true;S.t0=Date.now()-212000;S.panel="dial";S.dial=[4,3,2];say("4 ships · 3 gulls · 2 lighthouses — the painting was the combination.")}
+if(shot==="cover"){S.drawer=true;S.box=true;S.shelf=true;S.inv.brass=S.inv.screw=S.inv.mag=S.inv.note=true;S.elapsed=84;S.t0=performance.now()-84000;S.focus=2;say("Clue in plain sight: the clock stopped at 11:47 — and the painting begs to be counted.")}
+if(shot==="keypad"){S.drawer=S.box=S.shelf=S.vent=true;S.inv.brass=S.inv.screw=S.inv.mag=S.inv.note=S.inv.crank=true;S.t0=performance.now()-154000;S.panel="keypad";S.code="114";say("LOCK 1 · The clock stopped at 11:47…")}
+if(shot==="dial"){S.drawer=S.box=S.shelf=true;S.inv.brass=S.inv.screw=S.inv.mag=S.inv.note=true;S.t0=performance.now()-212000;S.panel="dial";S.dial=[4,3,2];say("4 ships · 3 gulls · 2 lighthouses — the painting was the combination.")}
 if(shot==="win"){S.drawer=S.box=S.shelf=S.vent=S.safe=true;Object.keys(S.inv).forEach(k=>S.inv[k]=true);S.keypad=S.chain=S.doorKey=true;S.won=true;S.winTime=263;S.elapsed=263;S.doorAnim=1;say("Dawn air! You escaped the Clockmaker's Vault!")}
 function loop(now){draw(now);requestAnimationFrame(loop)}requestAnimationFrame(loop);
 </script></body></html>

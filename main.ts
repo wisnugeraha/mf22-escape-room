@@ -4,7 +4,7 @@
 // Serve locally: node serve.ts  ->  http://localhost:8080
 // Outside the grader: mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 //
-//import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { closeSync, lstatSync, openSync, readdirSync, readSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
