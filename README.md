@@ -26,3 +26,7 @@ unchanged vendored `vendor/makefun-game.ts`. Screenshots in `screenshots/` are r
 headless-Chrome renders of `?shot=cover|keypad|dial|win` game states at 1280×720.
 
 MIT licensed (see LICENSE). All art, names and sounds are original, drawn/synthesised in code.
+
+[![make.fun](https://make.fun/badge/best-escape-room-game-20261221-1600.svg)](https://make.fun/bounty/best-escape-room-game-20261221-1600?utm_source=github&utm_medium=readme&utm_campaign=best-escape-room-game-20261221-1600)
+[![rank](https://make.fun/badge/best-escape-room-game-20261221-1600/wisnugeraha/mf22-escape-room/rank.svg)](https://make.fun/bounty/best-escape-room-game-20261221-1600/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-escape-room-game-20261221-1600)
+[![reward](https://make.fun/badge/best-escape-room-game-20261221-1600/wisnugeraha/mf22-escape-room/reward.svg)](https://make.fun/bounty/best-escape-room-game-20261221-1600?utm_source=github&utm_medium=readme&utm_campaign=best-escape-room-game-20261221-1600)
